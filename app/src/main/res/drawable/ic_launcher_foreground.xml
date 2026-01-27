@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Calendar/Notepad body - white rounded rectangle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,34 L68,34 Q72,34 72,38 L72,74 Q72,78 68,78 L28,78 Q24,78 24,74 L24,38 Q24,34 28,34 Z"/>
+    
+    <!-- Calendar ring left -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,28 Q36,26 38,26 Q40,26 40,28 L40,38 L36,38 L36,28 Z"/>
+    
+    <!-- Calendar ring right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M56,28 Q56,26 58,26 Q60,26 60,28 L60,38 L56,38 L56,28 Z"/>
+    
+    <!-- Task lines -->
+    <path
+        android:fillColor="#2E7D32"
+        android:fillAlpha="0.6"
+        android:pathData="M30,62 L48,62 L48,64 L30,64 Z"/>
+    <path
+        android:fillColor="#2E7D32"
+        android:fillAlpha="0.6"
+        android:pathData="M30,68 L44,68 L44,70 L30,70 Z"/>
+    <path
+        android:fillColor="#2E7D32"
+        android:fillAlpha="0.6"
+        android:pathData="M30,74 L40,74 L40,76 L30,76 Z"/>
+    
+    <!-- Large checkmark - green -->
+    <path
+        android:fillColor="#2E7D32"
+        android:pathData="M34,52 L42,60 L58,44 L62,48 L42,68 L30,56 L34,52 Z"/>
+    
+    <!-- Clock circle - bottom right -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,68 m-14,0 a14,14 0 1,1 28,0 a14,14 0 1,1 -28,0"/>
+    
+    <!-- Clock inner circle outline -->
+    <path
+        android:fillColor="#1565C0"
+        android:fillAlpha="0.15"
+        android:pathData="M72,68 m-12,0 a12,12 0 1,1 24,0 a12,12 0 1,1 -24,0"/>
+    
+    <!-- Clock hour hand -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M71,68 L71,62 L73,62 L73,68 Z"/>
+    
+    <!-- Clock minute hand -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M72,67 L78,70 L77,72 L71,69 Z"/>
+    
+    <!-- Clock center dot -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M72,68 m-2,0 a2,2 0 1,1 4,0 a2,2 0 1,1 -4,0"/>
+    
+    <!-- Clock hour markers -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M71.5,56 L72.5,56 L72.5,58 L71.5,58 Z"/>
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M71.5,78 L72.5,78 L72.5,80 L71.5,80 Z"/>
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M84,67.5 L84,68.5 L82,68.5 L82,67.5 Z"/>
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M62,67.5 L62,68.5 L60,68.5 L60,67.5 Z"/>
+</vector>
