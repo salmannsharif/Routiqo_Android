@@ -284,6 +284,32 @@ fun AddTaskScreen(
                 }
             }
 
+            // Reminder toggle
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column {
+                        Text(
+                            text = "Reminder",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = "Get notified at scheduled time",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = state.reminderEnabled,
+                        onCheckedChange = viewModel::toggleReminder
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.weight(1f))
 
             // Save button
