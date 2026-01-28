@@ -86,7 +86,7 @@ fun NavGraph(
 
         composable(route = Screen.AddTask.route) {
             val viewModel: AddTaskViewModel = viewModel(
-                factory = AddTaskViewModel.Factory(repository)
+                factory = AddTaskViewModel.Factory(repository, context)
             )
             AddTaskScreen(
                 viewModel = viewModel,
@@ -104,7 +104,7 @@ fun NavGraph(
             val task = taskToEdit[taskId] ?: return@composable
             
             val viewModel: EditTaskViewModel = viewModel(
-                factory = EditTaskViewModel.Factory(repository)
+                factory = EditTaskViewModel.Factory(repository, context)
             )
             EditTaskScreen(
                 viewModel = viewModel,

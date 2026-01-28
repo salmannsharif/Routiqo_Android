@@ -41,7 +41,8 @@ interface TaskRepository {
         scheduledTime: String,
         recurrenceType: RecurrenceType,
         startDate: String,
-        endDate: String?
+        endDate: String?,
+        reminderEnabled: Boolean
     )
 
     /**

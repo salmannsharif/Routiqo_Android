@@ -92,7 +92,8 @@ class TaskRepositoryImpl(
         scheduledTime: String,
         recurrenceType: RecurrenceType,
         startDate: String,
-        endDate: String?
+        endDate: String?,
+        reminderEnabled: Boolean
     ) {
         val appData = getAppData()
         val updatedTasks = appData.tasks.map { task ->
@@ -102,7 +103,8 @@ class TaskRepositoryImpl(
                     scheduledTime = scheduledTime,
                     recurrenceType = recurrenceType,
                     startDate = startDate,
-                    endDate = endDate
+                    endDate = endDate,
+                    reminderEnabled = reminderEnabled
                 )
             } else {
                 task

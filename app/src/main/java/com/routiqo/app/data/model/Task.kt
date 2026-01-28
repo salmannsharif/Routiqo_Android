@@ -23,6 +23,7 @@ data class Task(
     val recurrenceType: RecurrenceType = RecurrenceType.DAILY,
     val startDate: String = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd")), // Format: "yyyy-MM-dd"
     val endDate: String? = null, // null means no end date
+    val reminderEnabled: Boolean = false, // Whether to show notifications
     val active: Boolean = true
 ) {
     companion object {

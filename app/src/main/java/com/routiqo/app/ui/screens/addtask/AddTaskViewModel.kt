@@ -1,11 +1,13 @@
 package com.routiqo.app.ui.screens.addtask
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.routiqo.app.data.model.RecurrenceType
 import com.routiqo.app.data.model.Task
 import com.routiqo.app.data.repository.TaskRepository
+import com.routiqo.app.notification.ReminderScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -23,16 +25,19 @@ data class AddTaskState(
     val startDate: LocalDate = LocalDate.now(),
     val endDate: LocalDate? = null,
     val hasEndDate: Boolean = false,
+    val reminderEnabled: Boolean = true, // Default to on for new tasks
     val isValid: Boolean = false,
     val isSaving: Boolean = false,
-    val savedSuccessfully: Boolean = false
+    val savedSuccessfully: Boolean = false,
+    val savedTask: Task? = null // Reference to saved task for scheduling
 )
 
 /**
  * ViewModel for the add task screen.
  */
 class AddTaskViewModel(
-    private val repository: TaskRepository
+    private val repository: TaskRepository,
+    private val context: Context
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AddTaskState())
@@ -71,6 +76,10 @@ class AddTaskViewModel(
         )
     }
 
+    fun toggleReminder(enabled: Boolean) {
+        _state.value = _state.value.copy(reminderEnabled = enabled)
+    }
+
     fun saveTask() {
         if (!_state.value.isValid) return
 
@@ -84,14 +93,21 @@ class AddTaskViewModel(
                 startDate = _state.value.startDate.format(dateFormatter),
                 endDate = if (_state.value.hasEndDate) {
                     _state.value.endDate?.format(dateFormatter)
-                } else null
+                } else null,
+                reminderEnabled = _state.value.reminderEnabled
             )
             
             repository.addTask(task)
             
+            // Schedule reminder if enabled
+            if (task.reminderEnabled) {
+                ReminderScheduler.scheduleReminder(context, task)
+            }
+            
             _state.value = _state.value.copy(
                 isSaving = false,
-                savedSuccessfully = true
+                savedSuccessfully = true,
+                savedTask = task
             )
         }
     }
@@ -100,10 +116,13 @@ class AddTaskViewModel(
         _state.value = AddTaskState()
     }
 
-    class Factory(private val repository: TaskRepository) : ViewModelProvider.Factory {
+    class Factory(
+        private val repository: TaskRepository,
+        private val context: Context
+    ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return AddTaskViewModel(repository) as T
+            return AddTaskViewModel(repository, context) as T
         }
     }
 }
